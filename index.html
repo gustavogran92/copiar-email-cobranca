@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envio de Comprovante</title>
+<style>
+body {
+  margin: 0;
+  padding: 25px;
+  background: #f4f4f4;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  color: #222;
+}
+main {
+  background: white;
+  padding: 30px 22px;
+  border-radius: 18px;
+  text-align: center;
+  max-width: 430px;
+  width: 100%;
+  box-shadow: 0 5px 20px #0002;
+}
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+}
+.linha {
+  background: #f5a800;
+  height: 5px;
+  width: 65px;
+  margin: 15px auto 25px;
+  border-radius: 5px;
+}
+h1 { font-size: 23px; }
+.email {
+  padding: 15px 5px;
+  margin: 22px 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+button {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 10px;
+  background: #f5a800;
+  color: #222;
+  font-size: 17px;
+  font-weight: bold;
+}
+#status {
+  color: green;
+  font-weight: bold;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">ASSAÍ</div>
+  <div class="linha"></div>
+  <h1>ENVIO DE COMPROVANTE</h1>
+  <p>Copie o e-mail do setor de recebimento:</p>
+  <div class="email">
+    loja353.recebimento@assai.com.br
+  </div>
+  <button onclick="copiarEmail()">
+    COPIAR E-MAIL
+  </button>
+  <div id="status"></div>
+  <p>Depois, cole o endereço no campo PARA do seu e-mail e envie o comprovante.</p>
+</main>
+<script>
+function copiarEmail() {
+  const email = "loja353.recebimento@assai.com.br";
+  navigator.clipboard.writeText(email).then(() => {
+    document.getElementById("status").innerText =
+      "E-mail copiado com sucesso!";
+  }).catch(() => {
+    const campo = document.createElement("textarea");
+    campo.value = email;
+    document.body.appendChild(campo);
+    campo.select();
+    document.execCommand("copy");
+    campo.remove();
+    document.getElementById("status").innerText =
+      "E-mail copiado!";
+  });
+}
+</script>
+</body>
+</html>
